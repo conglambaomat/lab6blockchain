@@ -1,0 +1,9 @@
+{
+  "mssv": "23520190",
+  "session_code": "SC-753872",
+  "contract": "TipJar_0190",
+  "baseline_sha256": "998b3651db4eee7ce5ca5aa68daca83d4104c1b9e2957aa527bdef146ada7d1d",
+  "generated_utc": "2026-11-26T08:12:21.537906+00:00",
+  "solidity": "0.8.24",
+  "note": "session_code sinh tai may SV, KHONG do GV cap"
+}

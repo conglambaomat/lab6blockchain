@@ -1,0 +1,7 @@
+﻿index,check,impact,confidence,file,lines,description
+1,arbitrary-send-eth,High,Medium,AuditTarget.sol,"44,45,46; 45","TipJar_0190.sendReward(address,uint256) (AuditTarget.sol#44-46) sends eth to arbitrary user 	Dangerous calls: 	- to.transfer(amount) (AuditTarget.sol#45)"
+2,weak-prng,High,Medium,AuditTarget.sol,"35,36,37; 36","TipJar_0190.weekdayIndex() (AuditTarget.sol#35-37) uses a weak PRNG: ""(block.timestamp / 86400 + 4) % 7 (AuditTarget.sol#36)"""
+3,controlled-delegatecall,High,Medium,AuditTarget.sol,"39,40,41,42; 40","TipJar_0190.execute(address,bytes) (AuditTarget.sol#39-42) uses delegatecall to a input-controlled function id 	- (ok,None) = target.delegatecall(data) (AuditTarget.sol#40)"
+4,msg-value-loop,High,Medium,AuditTarget.sol,"58,59,60,61,62; 60",TipJar_0190.batchCredit(address[]) (AuditTarget.sol#58-62) use msg.value in a loop: stakes[receivers[i]] += msg.value (AuditTarget.sol#60)
+5,incorrect-equality,Medium,High,AuditTarget.sol,"48,49,50; 49",TipJar_0190.zeroBalance() (AuditTarget.sol#48-50) uses a dangerous strict equality: 	- address(this).balance == 0 (AuditTarget.sol#49)
+6,tx-origin,Medium,Medium,AuditTarget.sol,"52,53,54,55,56; 53","TipJar_0190.changeOwner(address) (AuditTarget.sol#52-56) uses tx.origin for authorization: require(bool,string)(tx.origin == owner,not owner) (AuditTarget.sol#53)"

@@ -1,0 +1,40 @@
+COMMAND: slither AuditTarget.sol --config-file slither.config.json --fail-none --json evidence/before_configured/slither.json
+SLITHER_VERSION:
+0.11.6
+
+SOLC_VERSION:
+solc, the solidity compiler commandline interface
+Version: 0.8.24+commit.e11b9ed9.Linux.g++
+
+
+Detector: arbitrary-send-eth
+TipJar_0190.sendReward(address,uint256) (AuditTarget.sol#44-46) sends eth to arbitrary user
+	Dangerous calls:
+	- to.transfer(amount) (AuditTarget.sol#45)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#functions-that-send-ether-to-arbitrary-destinations
+
+Detector: weak-prng
+TipJar_0190.weekdayIndex() (AuditTarget.sol#35-37) uses a weak PRNG: "(block.timestamp / 86400 + 4) % 7 (AuditTarget.sol#36)" 
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#weak-PRNG
+
+Detector: controlled-delegatecall
+TipJar_0190.execute(address,bytes) (AuditTarget.sol#39-42) uses delegatecall to a input-controlled function id
+	- (ok,None) = target.delegatecall(data) (AuditTarget.sol#40)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#controlled-delegatecall
+
+Detector: msg-value-loop
+TipJar_0190.batchCredit(address[]) (AuditTarget.sol#58-62) use msg.value in a loop: stakes[receivers[i]] += msg.value (AuditTarget.sol#60)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation/#msgvalue-inside-a-loop
+
+Detector: incorrect-equality
+TipJar_0190.zeroBalance() (AuditTarget.sol#48-50) uses a dangerous strict equality:
+	- address(this).balance == 0 (AuditTarget.sol#49)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-strict-equalities
+
+Detector: tx-origin
+TipJar_0190.changeOwner(address) (AuditTarget.sol#52-56) uses tx.origin for authorization: require(bool,string)(tx.origin == owner,not owner) (AuditTarget.sol#53)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-usage-of-txorigin
+AuditTarget.sol analyzed (2 contracts with 64 detectors), 6 result(s) found
+Multiple frameworks detected: solc, Solc-json. Using solc (highest priority). Use --compile-force-framework to override.
+'solc --version' running
+'solc AuditTarget.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --allow-paths .,/home/congclt/Downloads/Lab_Blockchain/Lab06_SinhVien' running
