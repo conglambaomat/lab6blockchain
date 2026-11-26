@@ -116,7 +116,7 @@ contract TipJar_0190 {
         require(length > 0, "empty receivers");
         require(length == amounts.length, "length mismatch");
 
-        uint256 totalAmount;
+        uint256 totalAmount = 0;
         for (uint256 i = 0; i < length; i++) {
             require(receivers[i] != address(0), "zero receiver");
             require(amounts[i] > 0, "zero credit");
