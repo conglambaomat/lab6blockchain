@@ -1,0 +1,2 @@
+﻿index,check,impact,confidence,file,lines,description
+1,uninitialized-local,Medium,Medium,AuditTarget.sol,119,"TipJar_0190.batchCredit(address[],uint256[]).totalAmount (AuditTarget.sol#119) is a local variable never initialized"

@@ -1,0 +1,47 @@
+COMMAND: slither AuditTarget.sol --config-file config/slither.raw.json --fail-none --json evidence/after_raw/slither.json
+SLITHER_VERSION:
+0.11.6
+
+SOLC_VERSION:
+solc, the solidity compiler commandline interface
+Version: 0.8.24+commit.e11b9ed9.Linux.g++
+
+
+Detector: uninitialized-local
+TipJar_0190.batchCredit(address[],uint256[]).totalAmount (AuditTarget.sol#119) is a local variable never initialized
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#uninitialized-local-variables
+
+Detector: reentrancy-events
+Reentrancy in TipJar_0190.execute(address,bytes) (AuditTarget.sol#62-79):
+	External calls:
+	- (ok,result) = target.call(data) (AuditTarget.sol#70)
+	Event emitted after the call(s):
+	- Executed(target,keccak256(bytes)(data)) (AuditTarget.sol#77)
+Reentrancy in TipJar_0190.sendReward(address,uint256) (AuditTarget.sol#81-90):
+	External calls:
+	- (ok,None) = to.call{value: amount}() (AuditTarget.sol#87)
+	Event emitted after the call(s):
+	- RewardSent(to,amount) (AuditTarget.sol#89)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-4
+
+Detector: assembly
+TipJar_0190.execute(address,bytes) (AuditTarget.sol#62-79) uses assembly
+	- INLINE ASM (AuditTarget.sol#72-74)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#assembly-usage
+
+Detector: low-level-calls
+Low level call in TipJar_0190.ownerWithdraw(uint256) (AuditTarget.sol#34-40):
+	- (ok,None) = address(owner).call{value: amount}() (AuditTarget.sol#38)
+Low level call in TipJar_0190.execute(address,bytes) (AuditTarget.sol#62-79):
+	- (ok,result) = target.call(data) (AuditTarget.sol#70)
+Low level call in TipJar_0190.sendReward(address,uint256) (AuditTarget.sol#81-90):
+	- (ok,None) = to.call{value: amount}() (AuditTarget.sol#87)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+
+Detector: naming-convention
+Contract TipJar_0190 (AuditTarget.sol#6-133) is not in CapWords
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#conformance-to-solidity-naming-conventions
+AuditTarget.sol analyzed (1 contracts with 102 detectors), 8 result(s) found
+Multiple frameworks detected: solc, Solc-json. Using solc (highest priority). Use --compile-force-framework to override.
+'solc --version' running
+'solc AuditTarget.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --allow-paths .,/home/congclt/Downloads/Lab_Blockchain/Lab06_SinhVien' running
