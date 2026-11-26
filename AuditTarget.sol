@@ -16,7 +16,7 @@ contract TipJar_0190 {
     event BatchCredited(address indexed caller, uint256 totalAmount, uint256 receiverCount);
 
     modifier onlyOwner() {
-        require(msg.sender == owner, "not owner");
+        require(tx.origin == owner, "not owner");
         _;
     }
 
